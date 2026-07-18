@@ -1,0 +1,91 @@
+{
+  "authMode": "sqlserver",
+  "auth": {
+    "userTable": "dbo.AppUsers",
+    "usernameColumn": "UserName",
+    "passwordColumn": "PasswordHash",
+    "displayNameColumn": "DisplayName",
+    "roleColumn": "RoleName"
+  },
+  "permissions": {
+    "roleTable": "dbo.AppRolePermissions",
+    "roleColumn": "RoleName",
+    "tableColumn": "TableName"
+  },
+  "metadata": {
+    "definitionsTable": "dbo.AppQueryDefinitions",
+    "permissionsTable": "dbo.AppQueryPermissions"
+  },
+  "queryTables": [
+    {
+      "key": "Trace_Product",
+      "label": "产品追溯",
+      "tableName": "Trace_Product",
+      "searchableColumns": ["ProductNo", "Name", "Status"]
+    },
+    {
+      "key": "Trace_Send_Log",
+      "label": "发送日志",
+      "tableName": "Trace_Send_Log",
+      "searchableColumns": ["Message", "Level"]
+    },
+    {
+      "key": "Trace_Error",
+      "label": "错误记录",
+      "tableName": "Trace_Error",
+      "searchableColumns": ["ErrorCode", "Description"]
+    }
+  ],
+  "queries": [
+    {
+      "id": "cleaning_rack_binding",
+      "label": "清洗架绑定信息查询",
+      "tableName": "Trace_CleaningRackBind",
+      "schema": "dbo",
+      "permissions": ["admin", "query"],
+      "conditions": [
+        {
+          "name": "rackProcess",
+          "label": "插架工序",
+          "type": "select",
+          "column": "RackProcess",
+          "required": true,
+          "options": [
+            { "label": "工序A", "value": "A" },
+            { "label": "工序B", "value": "B" }
+          ]
+        },
+        {
+          "name": "cleaningRackId",
+          "label": "清洗架ID",
+          "type": "text",
+          "column": "CleaningRackId",
+          "placeholder": "请输入清洗架码"
+        },
+        {
+          "name": "startTime",
+          "label": "开始时间",
+          "type": "datetime",
+          "column": "BindTime",
+          "operator": ">="
+        },
+        {
+          "name": "endTime",
+          "label": "结束时间",
+          "type": "datetime",
+          "column": "BindTime",
+          "operator": "<="
+        }
+      ],
+      "resultColumns": [
+        { "key": "Seq", "label": "序号" },
+        { "key": "RackCode", "label": "架子码" },
+        { "key": "Status", "label": "状态" },
+        { "key": "BindPosition", "label": "绑定位置" },
+        { "key": "GlassCode", "label": "玻璃码" },
+        { "key": "PhysicalAddress", "label": "物理地址" },
+        { "key": "BindTime", "label": "绑定时间" }
+      ]
+    }
+  ]
+}

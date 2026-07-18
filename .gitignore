@@ -1,0 +1,39 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Environment (含密码，禁止提交)
+.env
+.env.local
+.env.*.local
+
+# Build output
+release/
+dist/
+build/
+out/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# Runtime data
+data/
+outputs/
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Cache
+.cache/
+*.tsbuildinfo
+
+# Electron specific
+release/build/

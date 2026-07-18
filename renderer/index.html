@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MES 查询系统</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brandRow">
+          <div class="brandMark">BIEL</div>
+          <div>
+            <div class="brandName">伯恩</div>
+            <div class="brandDesc">Trace 查询平台</div>
+          </div>
+        </div>
+
+        <div class="sideSection">
+          <div class="sideTitle">系统导航</div>
+          <div id="sideMenu" class="sideMenu"></div>
+        </div>
+
+        <div class="sideSection">
+          <div class="sideTitle">当前用户</div>
+          <div class="userCard">
+            <div id="statusText" class="userName">未登录</div>
+            <div id="permissionText" class="userMeta">请先登录</div>
+          </div>
+        </div>
+      </aside>
+
+      <main class="workspace">
+        <header class="topbar">
+          <div class="topbarLeft">
+            <button id="toggleSidebar" class="iconButton">☰</button>
+            <div class="pageTitle">
+              <div>查询中心</div>
+              <div id="pageSubtitle">后台配置驱动的查询页面</div>
+            </div>
+          </div>
+          <div class="topbarRight">
+            <button id="refreshBtn" class="ghostButton">刷新</button>
+            <button id="logoutBtn" class="ghostButton">退出</button>
+          </div>
+        </header>
+
+        <div class="tabBar">
+          <div id="tabList" class="tabList"></div>
+        </div>
+
+        <section class="contentArea">
+          <div id="homeView" class="homeView">
+            <div class="heroCard">
+              <div class="heroCopy">
+                <div class="heroEyebrow">后台配置查询</div>
+                <h1>左侧菜单打开查询，顶部标签切换页面</h1>
+                <p>查询定义、条件、结果列和权限都可以从 SQL Server 配置表里读取，前台只负责输入条件和展示结果。</p>
+              </div>
+              <div class="heroStats">
+                <div class="statBox">
+                  <div class="statLabel">可用查询</div>
+                  <div id="queryCount" class="statValue">0</div>
+                </div>
+                <div class="statBox">
+                  <div class="statLabel">登录状态</div>
+                  <div id="loginState" class="statValue">未登录</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="queryView" class="queryView hidden">
+            <div class="queryHeader">
+              <div>
+                <div id="queryLabel" class="queryTitle">查询</div>
+                <div id="queryHint" class="queryHint">请选择查询条件</div>
+              </div>
+            </div>
+
+            <div id="dynamicForm" class="dynamicForm"></div>
+
+            <div class="actionRow">
+              <button id="queryBtn" class="primaryButton">查询</button>
+            </div>
+
+            <div class="resultCard">
+              <div class="resultHeader">
+                <h2>查询结果</h2>
+                <div id="sourceText" class="resultMeta"></div>
+              </div>
+              <div class="tableWrap">
+                <table>
+                  <thead id="resultHead"></thead>
+                  <tbody id="resultBody"></tbody>
+                </table>
+              </div>
+              <div id="message" class="message"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div id="loginModal" class="modal">
+      <div class="modalCard">
+        <h2>登录</h2>
+        <p>请输入内网账号后访问可用查询。</p>
+        <div class="formGrid">
+          <label>
+            用户名
+            <input id="username" placeholder="请输入用户名" />
+          </label>
+          <label>
+            密码
+            <input id="password" type="password" placeholder="请输入密码" />
+          </label>
+        </div>
+        <div class="modalActions">
+          <button id="loginBtn" class="primaryButton">登录</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="./renderer.js"></script>
+  </body>
+</html>
